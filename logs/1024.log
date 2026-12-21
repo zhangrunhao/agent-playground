@@ -1,0 +1,3 @@
+  WARNING Deprecated API usage
+  ERROR Cannot find module '@/config'
+  exit code 1
