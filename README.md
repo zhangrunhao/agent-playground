@@ -25,9 +25,20 @@ uv run --locked python -c "from build_log import get_build_log; print(get_build_
 
 第一条命令正常退出且无输出，表示 7 条断言通过。第二条会打印带行号的日志：第 2 行是模块解析错误。把 `1024` 换成 `1025` 可查看成功日志，换成 `9999` 会得到 `not_found`。
 
+### 天气练习
+
+目前 [main.py](main.py) 只创建 Agent 并打印类型，不调用模型。[天气测试](test_main.py) 导入它时也会初始化 OpenAI 客户端，所以本地检查可用临时占位值：
+
+```bash
+OPENAI_API_KEY=local-test uv run --locked python test_main.py
+OPENAI_API_KEY=local-test uv run --locked python main.py
+```
+
+天气函数固定返回晴天。看到 `CompiledStateGraph` 表示 Agent 已创建，不代表模型已调用工具。以后发起真实请求时，改用本地环境变量或 `.env` 中的 `OPENAI_API_KEY`，不要提交密钥。
+
 ## 下次如何继续
 
-[2026-12-21 学习记录与下次计划](docs/learning-plan/records/2026-12-21.md)：本地日志工具已通过验证。[main.py](main.py) 还是未完成的天气示例，下次从确认模型服务商、跑通一次工具调用开始。
+[2026-12-21 学习记录与下次计划](docs/learning-plan/records/2026-12-21.md)：第一阶段的天气练习已完成前两步。下次从第 3 步开始，亲手构造 `messages`，检查用户消息的类型和内容，先不调用 `invoke()`。
 
 在阶段页的「独立验收」中勾选已完成的练习，整个阶段通过后再勾选总览中的对应项。
 

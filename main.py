@@ -1,13 +1,12 @@
 from langchain.agents import create_agent
 
+
 def get_weather(city: str) -> str:
-    """Get weather for a given city."""
-    return f"It's always sunny in {city}!"
+    """获取城市天气, 输入为城市名称, 输出是该城市的天气"""
+    return f"{city}今天是晴天"
+
 
 agent = create_agent(
-    model="openai:gpt-6.1-sol",
-    tools=[get_weather],
-    system_prompt="You are a helpul assistant",
+    model="openai:gpt-6.1-sol", tools=[get_weather], system_prompt="你是天气助手"
 )
-
-result = agent.invoke()
+print(type(agent))

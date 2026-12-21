@@ -6,7 +6,7 @@
 
 ## 第一个小时 · 先验证自己的代码
 
-- [x] 2026-12-21：完成本地日志工具、两份示例日志和 7 条断言。见[学习记录与下次计划](records/2026-12-21.md)。下次从「对着一次真实调用学基础」开始，暂不勾选下方的 Agent 独立验收。
+- [x] 2026-12-21：完成本地日志工具、两份示例日志和 7 条断言。见[学习记录](records/2026-12-21.md)。
 
 > **本项目环境**：下方第 1 步沿用原文的 Python 3.11。本仓库[要求 Python 3.12 及以上](../../pyproject.toml)，直接使用[项目指定的 Python 3.12](../../.python-version) 即可，无需另装 3.11。
 
@@ -15,6 +15,9 @@
 3. **30–60 分钟：** 写 `get_build_log(build_id)` 和 3 条断言。1024、1025 返回各自的带行号文本，9999 返回 `not_found`。编号只接受正整数，按预设映射取文件。遇到 Python 语法问题，先补函数、类型标注、字典、文件读取和异常处理。
 
 ## 对着一次真实调用学基础
+
+- [x] 2026-12-21：手写天气函数，用 `create_agent` 创建 Agent 并注册工具。尚未调用模型。
+- [ ] [天气练习第 3 步](records/2026-12-21.md#下次从第-3-步开始)：自己构造 `messages`，先检查消息类型和内容，再练习 `invoke()`。
 
 打开 LangChain 的 Python Quickstart，选一个你能调用、支持工具调用的模型，读安装、配置和 Build a basic agent 三段。打开中英对照即可。看到 `tools` 看程序给模型提供了哪些工具，看到 `messages` 找用户输入，看到 `invoke` 找这次运行从哪里开始。 [官方快速入门](https://docs.langchain.com/oss/python/langchain/quickstart#build-a-basic-agent)
 
