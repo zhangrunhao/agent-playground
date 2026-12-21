@@ -6,6 +6,14 @@ dist/
 wheels/
 *.egg-info
 
+# Test, lint and type-check caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+
 # Virtual environments
 .venv
 
@@ -13,3 +21,12 @@ wheels/
 .env
 .env.*
 !.env.example
+
+# Keep the two sample logs used by the build log tests
+*.log
+!/logs/1024.log
+!/logs/1025.log
+
+# Local scratch file and macOS metadata
+/test.js
+.DS_Store
