@@ -1,0 +1,13 @@
+{
+  "properties": {
+    "build_id": {
+      "type": "integer"
+    },
+    "limit": {
+      "type": "integer",
+      "default": 100
+    }
+  },
+  "required": ["build_id"],
+  "type": "object"
+}

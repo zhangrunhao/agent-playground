@@ -6,6 +6,7 @@ readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
     "langchain>=1.7.0",
+    "langchain-deepseek>=1.2.1",
     "langchain-openai>=1.6.3",
     "socksio>=1.0.0",
 ]

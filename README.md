@@ -16,29 +16,29 @@
 
 ## 本地验证
 
-使用 Python 3.12 和 uv，在项目根目录执行以下命令，不需要模型密钥：
+使用 Python 3.12 和 uv。在项目根目录按锁文件安装依赖，再运行本地测试，不需要模型密钥：
 
 ```bash
+uv sync --locked
 uv run --locked python test_build_log.py
-uv run --locked python -c "from build_log import get_build_log; print(get_build_log(1024))"
+uv run --locked python test_main.py
 ```
 
-第一条命令正常退出且无输出，表示 7 条断言通过。第二条会打印带行号的日志：第 2 行是模块解析错误。把 `1024` 换成 `1025` 可查看成功日志，换成 `9999` 会得到 `not_found`。
+[日志测试](test_build_log.py) 会打印工具收到的参数并检查 7 条断言。[天气测试](test_main.py) 打印工具描述并检查模拟天气函数。两者正常退出即通过，导入 [main.py](main.py) 不会触发模型请求。
 
-### 天气练习
+## 运行构建排障助手
 
-目前 [main.py](main.py) 只创建 Agent 并打印类型，不调用模型。[天气测试](test_main.py) 导入它时也会初始化 OpenAI 客户端，所以本地检查可用临时占位值：
+在项目根目录的 `.env` 中设置 `DEEPSEEK_API_KEY`，不要提交密钥。直接运行会请求 `deepseek:deepseek-flash`，可能产生费用：
 
 ```bash
-OPENAI_API_KEY=local-test uv run --locked python test_main.py
-OPENAI_API_KEY=local-test uv run --locked python main.py
+uv run --locked --env-file .env python main.py
 ```
 
-天气函数固定返回晴天。看到 `CompiledStateGraph` 表示 Agent 已创建，不代表模型已调用工具。以后发起真实请求时，改用本地环境变量或 `.env` 中的 `OPENAI_API_KEY`，不要提交密钥。
+问题写在 [main.py](main.py) 的 `messages` 中，当前默认问 9999。只改用户问题即可测试 1024、1025、9999。查看 `result["messages"]` 中的工具名和实参、匹配的 `ToolMessage` 及最终答复，核对结论是否有对应日志支持。参见 [1025 脱敏调用记录](docs/learning-plan/records/2026-12-23.md)。
 
 ## 下次如何继续
 
-[2026-12-21 学习记录与下次计划](docs/learning-plan/records/2026-12-21.md)：第一阶段的天气练习已完成前两步。下次从第 3 步开始，亲手构造 `messages`，检查用户消息的类型和内容，先不调用 `invoke()`。
+[2026-12-23 学习记录与下次计划](docs/learning-plan/records/2026-12-23.md#下次练习)：第一阶段已实测三种构建场景。下次先做 1024 反向检查，验证错误行改变时回答是否跟着改变。
 
 在阶段页的「独立验收」中勾选已完成的练习，整个阶段通过后再勾选总览中的对应项。
 

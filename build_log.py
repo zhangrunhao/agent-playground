@@ -32,6 +32,7 @@ def get_build_log(build_id: int) -> str:
     找不到构建记录时返回 not_found。
     编号不合法时返回 invalid_build_id。
     """
+    print("run get_build_log function", build_id)
     if type(build_id) is not int or build_id <= 0:
         return "invalid_build_id"
     path = get_build_path(build_id)
