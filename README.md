@@ -4,15 +4,15 @@
 
 ## 学习计划
 
-[10 周总览与阶段验收清单](docs/learning-plan/README.md)包含每周任务和学习资料。总览和五个阶段的练习均已从 [Notion](https://app.notion.com/p/427387d074aa80408c53ee3949f8b2d5) 保存到本地，不会自动同步。
+**[从这里继续：当前进度和下一次练习](docs/learning-plan/README.md#从这里继续)**。按[陪练方法](docs/ai-learing-method/ai-guided-learning.md)，每次选一项可以验收的改动，自己做第一版、修正并换样本验证。以下是目标版本，不是已实现的功能清单。本地路线在 [Notion 原版](https://app.notion.com/p/427387d074aa80408c53ee3949f8b2d5) 上重构，不会自动同步。
 
-| 周次 | 阶段练习 |
-| --- | --- |
-| 第 1 周 | [阶段一｜用构建日志跑通第一个 Agent](docs/learning-plan/01-first-agent.md) |
-| 第 2–3 周 | [阶段二｜手写并调试工具调用循环](docs/learning-plan/02-tool-loop.md) |
-| 第 4–5 周 | [阶段三｜接入排障知识库，让回答有据可查](docs/learning-plan/03-runbooks.md) |
-| 第 6–8 周 | [阶段四｜部署、观测和评测 Agent 应用](docs/learning-plan/04-delivery-and-evaluation.md) |
-| 第 9–10 周 | [阶段五｜准备作品演示、面试与第一批投递](docs/learning-plan/05-portfolio.md) |
+| 周次 | 阶段练习 | 交付目标 |
+| --- | --- | --- |
+| 第 1 周 | [V0.1 从 Python 函数到第一个 Agent](docs/learning-plan/01-first-agent.md) | 日志助手和调用报告 |
+| 第 2–3 周 | [V0.2 手写并调试工具调用循环](docs/learning-plan/02-tool-loop.md) | 有权限、预算和停止条件的循环 |
+| 第 4–5 周 | [V0.3 让排障建议有据可查](docs/learning-plan/03-runbooks.md) | 能回查依据的固定流程和 Agent 两版 |
+| 第 6–8 周 | [V0.4 交付、评测和修复排障助手](docs/learning-plan/04-delivery-and-evaluation.md) | 可复现的前后端、修复和对照结果 |
+| 第 9–10 周 | [V1.0 独立开发、演示与求职](docs/learning-plan/05-portfolio.md) | 独立新需求、演示与岗位证据 |
 
 ## 本地验证
 
@@ -34,12 +34,10 @@ uv run --locked python test_main.py
 uv run --locked --env-file .env python main.py
 ```
 
-问题写在 [main.py](main.py) 的 `messages` 中，当前默认问 9999。只改用户问题即可测试 1024、1025、9999。查看 `result["messages"]` 中的工具名和实参、匹配的 `ToolMessage` 及最终答复，核对结论是否有对应日志支持。参见 [1025 脱敏调用记录](docs/learning-plan/records/2026-12-23.md)。
+问题写在 [main.py](main.py) 的 `messages` 中。仓库自带 1024、1025 两份日志，9999 用于测试找不到记录的情况。1026 是本地临时样例，复现用的日志内容见 [1026 实测记录](docs/learning-plan/records/2026-12-24.md#1026-独立验收与重复提问)。查看 `result["messages"]` 中的工具名和实参、匹配的 `ToolMessage` 及最终答复，核对结论是否有对应日志支持。参见 [1025 脱敏调用记录](docs/learning-plan/records/2026-12-23.md)。
 
 ## 下次如何继续
 
-[2026-12-23 学习记录与下次计划](docs/learning-plan/records/2026-12-23.md#下次练习)：第一阶段已实测三种构建场景。下次先做 1024 反向检查，验证错误行改变时回答是否跟着改变。
+在项目根目录开启支持 `AGENTS.md` 的会话，说「继续学习」或指定阶段。助手按[项目指引](AGENTS.md)核对[总览里的续学入口](docs/learning-plan/README.md#从这里继续)、阶段验收、已有代码和学习记录。旧记录保留当时的安排，当前起点只在总览维护。
 
-在阶段页的「独立验收」中勾选已完成的练习，整个阶段通过后再勾选总览中的对应项。
-
-下次在项目根目录开启支持 `AGENTS.md` 的新会话，直接说「继续学习」即可。助手会按[项目指引](AGENTS.md)读取本地总览和第一个未验收的阶段，也可以直接指定阶段。
+每次约 30–45 分钟。完成、到时或疲劳就收尾，记录成果、待复练处和下次起点。阶段验收、已确认新增的练习和备选建议分开记录，见[进度记录方式](docs/learning-plan/README.md#怎样记录进度)。
