@@ -20,6 +20,6 @@ if __name__ == "__main__":
         tools=[get_build_log],
         system_prompt=system_prompt,
     )
-    messages = [{"role": "user", "content": "构建9999为什么失败?"}]
+    messages = [{"role": "user", "content": "构建1026为什么失败?"}]
     result = agent.invoke({"messages": messages})
     print(result)

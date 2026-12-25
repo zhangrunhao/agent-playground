@@ -3,6 +3,7 @@ from pathlib import Path
 build_logs = {
     1024: "logs/1024.log",
     1025: "logs/1025.log",
+    1026: "logs/1026.log",
 }
 
 

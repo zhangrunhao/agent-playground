@@ -22,10 +22,11 @@ htmlcov/
 .env.*
 !.env.example
 
-# Keep the two sample logs used by the build log tests
+# Keep the sample logs used by the build log tests
 *.log
 !/logs/1024.log
 !/logs/1025.log
+!/logs/1026.log
 
 # Local scratch file and macOS metadata
 /test.js
