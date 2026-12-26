@@ -1,5 +1,7 @@
 from langchain.agents import create_agent
 from build_log import get_build_log
+from call_report import build_call_report, print_call_report
+import time
 
 
 def get_weather(city: str) -> str:
@@ -20,6 +22,12 @@ if __name__ == "__main__":
         tools=[get_build_log],
         system_prompt=system_prompt,
     )
-    messages = [{"role": "user", "content": "构建1026为什么失败?"}]
-    result = agent.invoke({"messages": messages})
-    print(result)
+    messages = [{"role": "user", "content": "构建1025成功了吗?"}]
+    starttime = time.perf_counter()
+    agent_result = agent.invoke({"messages": messages})
+    endtime = time.perf_counter()
+    duration = endtime - starttime
+    print(agent_result)
+    call_report_result = build_call_report(agent_result["messages"])
+    call_report_result["duration"] = duration
+    print_call_report(call_report_result)

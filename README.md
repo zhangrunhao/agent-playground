@@ -22,9 +22,12 @@
 uv sync --locked
 uv run --locked python test_build_log.py
 uv run --locked python test_main.py
+uv run --locked python call_report.py
 ```
 
 [日志测试](test_build_log.py) 会打印工具收到的参数并检查 7 条断言。[天气测试](test_main.py) 打印工具描述并检查模拟天气函数。两者正常退出即通过，导入 [main.py](main.py) 不会触发模型请求。
+
+[调用报告](call_report.py)按 1025 的历史摘录离线回放：2 次模型调用、1 次工具返回、1140 Token。旧样本没有缓存明细和耗时，所以缓存命中、费用和耗时显示「未知」。
 
 ## 运行构建排障助手
 
@@ -34,7 +37,9 @@ uv run --locked python test_main.py
 uv run --locked --env-file .env python main.py
 ```
 
-问题写在 [main.py](main.py) 的 `messages` 中。仓库自带 1024、1025 两份日志，9999 用于测试找不到记录的情况。1026 是本地临时样例，复现用的日志内容见 [1026 实测记录](docs/learning-plan/records/2026-12-24.md#1026-独立验收与重复提问)。查看 `result["messages"]` 中的工具名和实参、匹配的 `ToolMessage` 及最终答复，核对结论是否有对应日志支持。参见 [1025 脱敏调用记录](docs/learning-plan/records/2026-12-23.md)。
+问题写在 [main.py](main.py) 的 `messages` 中，默认询问构建 1025。仓库自带 1024、1025、1026 三份日志，9999 用于测试找不到记录的情况。
+
+程序先打印 `agent_result`，再显示调用报告。对照 `agent_result["messages"]` 中的模型回复与工具返回，核对调用次数和日志证据。耗时只覆盖 `agent.invoke()`；[费用](token_usage.py)按练习单价估算，不是账单。详见[离线与真实请求的对照记录](docs/learning-plan/records/2026-12-26.md#调用报告核对)。分享终端输出前请移除原始日志、请求标识等敏感内容。
 
 ## 下次如何继续
 
