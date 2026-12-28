@@ -2,6 +2,22 @@
 
 **V0.2 · 第 2–3 周。** 带上[第一阶段](01-first-agent.md)的日志工具、调用报告和测试样本。先保留 LangChain 版作对照，另用同一个模型的 SDK 实现一条可暂停、可检查、能停止的执行路径。不要同时更换模型和编排方式。
 
+## 带着一个问题读
+
+[第一阶段的助手](../../main.py)只写了一次 `agent.invoke()`，为什么 [1025 的记录](records/2026-12-23.md#1025-调用记录脱敏)里有两次模型调用、一次工具执行？**拿掉 LangChain，程序怎么判断下一步该查日志，还是把答复交给用户？**
+
+练到哪一步就读哪一行，阅读时间算在每周约 10 小时里。先根据原文预测，再用自己的运行记录核对，不必读完整章才动手。
+
+| 练习 | 自己读哪一段 | 回到项目看什么 |
+| --- | --- | --- |
+| 2.1 画消息 | 快读《Hello-Agents》[第 1 章][ch1]的智能体定义和 1.2.2–1.2.3 的运行机制，再看[第 3 章][ch3] 3.2.1–3.2.2 中的提示词、Token 和上下文窗口 | 对照 1025 的两次模型调用，哪一次的输入里才有日志？它是怎么进入上下文的？ |
+| 2.1 发请求、2.2 解析 | 看 [DeepSeek Tool Calls](https://api-docs.deepseek.com/zh-cn/guides/tool_calls) 的第一个 Python 天气示例。2.1 只跟到第一次模型返回，2.2 再看工具请求字段 | 对照 1024 的第一条响应，哪里是文本，哪里是请求？有文本就代表回答结束了吗？ |
+| 2.2–2.4 对照框架 | 查 LangChain [消息文档](https://docs.langchain.com/oss/python/langchain/messages)的 AI message、Tool message 和[工具文档](https://docs.langchain.com/oss/python/langchain/tools)的 Basic tool definition | 框架从 [get_build_log](../../build_log.py) 生成了哪些工具说明？1025 的哪两条消息通过 `T1` 配对？ |
+| 2.3–2.4 执行与回传 | 只看 [OpenAI Function Calling](https://developers.openai.com/api/docs/guides/function-calling) 的调用流程和 Python 示例。字段名以实际使用的 SDK 为准 | 谁真正执行函数？同一轮有两条请求时，怎样从回放中确认结果没有串号？ |
+| 2.5 写循环 | 精读《Hello-Agents》[第 4.1–4.2 节][ch4]，跟一次 ReAct 的动作与观察。书里用文本表示动作，项目用 SDK 的结构化工具调用字段 | 在自己的记录里指出动作、执行结果和下一轮输入。对照正常结束与达到上限，哪一步决定停止？ |
+
+初读英文先认四个词：`tool call` 是模型发出的工具请求，`arguments` 是实参，`tool result` 是程序回传的结果，`timeout` 是等待超时。
+
 **第一次只做 2.1。** 在纸上画出 1024 的用户消息和工具说明，发出一次请求，停在第一条模型响应。留下脱敏响应，标出哪里能看出要不要查日志。若暂时不请求模型，用已有记录演练读取字段，注明「SDK 实调待验证」。
 
 ## 第 2 周 · 从一次请求到可停止的循环
@@ -73,10 +89,10 @@
 
 **AI 分工：** 你自己写分发、回传、退出分支、校验与测试。AI 可解释陌生的 SDK 字段、指出一次配对错误或提供相似反例；原样本由你修正，隔次换样本独立重做。
 
-**按需查阅：** 2.1–2.4 对照所选模型官方文档的工具请求、参数、工具结果和超时。可参考 [Function Calling](https://platform.openai.com/docs/guides/function-calling)、[消息](https://docs.langchain.com/oss/python/langchain/messages)与[工具](https://docs.langchain.com/oss/python/langchain/tools)。2.5 对照《Hello-Agents》[第 4.1–4.2 节][ch4]的动作和观察，项目仍使用 SDK 的结构化调用字段。
-
 ---
 
 [返回学习路线](./README.md) · [Notion 原文](https://app.notion.com/p/424387d074aa81c096d1e86fbda362c5)
 
+[ch1]: https://github.com/datawhalechina/hello-agents/blob/main/docs/chapter1/第一章%20初识智能体.md
+[ch3]: https://github.com/datawhalechina/hello-agents/blob/main/docs/chapter3/第三章%20大语言模型基础.md
 [ch4]: https://github.com/datawhalechina/hello-agents/blob/main/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md
